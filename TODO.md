@@ -38,3 +38,8 @@ Exit with a non-zero code (e.g. 1) when at least 1 test fails or a test file fai
 
 
 the test that fails because there was a refactor to the coverage graph handling
+
+TODO workflow tests are failibng while local tests work . 
+for now only 1 test should fail . 
+TODO formatting on workflow tests for minimal is broken we get a pyramid .
+Does this have to do with how github handles the test generation or is it a mistake ? I assume the former .
