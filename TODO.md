@@ -30,3 +30,11 @@ Maybe udate isolate to take a snapshot for true isolation
 
 
  python -m tini_test --coverage-generate-report --coverage-target /home/papaggalos/workspace/python_projects/tINI-test/src/tini_test/coverage/_coverage.py --coverage-store /tmp/coverages/tini_test/.coverage.run_MAIN
+
+
+PART OF NOT RELEASED VERSION
+
+Exit with a non-zero code (e.g. 1) when at least 1 test fails or a test file fails to load. Currently tini_test always exits 0, so the GitHub workflow (.github/workflows/tests.yml) cannot detect test failures.
+
+
+the test that fails because there was a refactor to the coverage graph handling
