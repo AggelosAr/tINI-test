@@ -19,6 +19,7 @@ jobs:
   test:
     name: ${{ matrix.os }} / py${{ matrix.python-version }}
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
     # Pre-release interpreters may break for reasons outside this project.
     continue-on-error: ${{ matrix.python-version == '3.16' }}
     strategy:
