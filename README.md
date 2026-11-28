@@ -7,6 +7,8 @@
 ![Python 3.15](pythons/.python.3.15.svg)
 ![Python 3.16](pythons/.python.3.16.svg)
 
+> **Note:** The automated test workflow is part of a new release that is still in progress, which is why the Tests badge may currently show as failing.
+
 
 
 
