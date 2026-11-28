@@ -43,3 +43,5 @@ TODO workflow tests are failibng while local tests work .
 for now only 1 test should fail . 
 TODO formatting on workflow tests for minimal is broken we get a pyramid .
 Does this have to do with how github handles the test generation or is it a mistake ? I assume the former .
+
+Maybe add the tests fails in the end as well for the minimal modes . Is this needed also in the normal mode>?
