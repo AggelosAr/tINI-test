@@ -1,4 +1,5 @@
 # tINI test
+[![Tests](https://github.com/AggelosAr/tINI-test/actions/workflows/tests.yml/badge.svg)](https://github.com/AggelosAr/tINI-test/actions/workflows/tests.yml)
 ![Coverage](1.coverage.svg)
 ![Python 3.12](pythons/.python.3.12.svg)
 ![Python 3.13](pythons/.python.3.13.svg)
