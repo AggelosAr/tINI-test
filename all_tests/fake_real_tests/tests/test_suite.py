@@ -203,7 +203,7 @@ def test_suite_run_solved_failing_tests_for_coverage() -> None:
 
         must_equal(True, at_least_some_part)
         
-
+@Isolate
 @Test.case
 def test_suite_run_sync_normal() -> None:
 
@@ -237,6 +237,7 @@ def test_suite_run_sync_minimal() -> None:
 
 
 
+@Isolate
 @Test.case
 def test_suite_run_sync_minimal_no_stack() -> None:
 
@@ -253,6 +254,7 @@ def test_suite_run_sync_minimal_no_stack() -> None:
 
 
 
+@Isolate
 @Test.case
 def test_suite_run_sync_super_minimal() -> None:
 
@@ -380,7 +382,7 @@ def test_normal():
     delete_test_dir()
 
 
-
+@Isolate
 @Test.case
 def test_test_suite_flow_get_coverage():
     from tini_test.core import TestSuite

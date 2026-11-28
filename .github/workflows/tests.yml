@@ -1,0 +1,74 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: ${{ matrix.os }} / py${{ matrix.python-version }}
+    runs-on: ${{ matrix.os }}
+    # Pre-release interpreters may break for reasons outside this project.
+    continue-on-error: ${{ matrix.python-version == '3.16' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python-version: ["3.12", "3.13", "3.14", "3.15", "3.16"]
+
+    defaults:
+      run:
+        shell: bash
+
+    env:
+      PYTHONUTF8: "1"
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          allow-prereleases: true
+
+      # Linux: install the package itself and let tini_test test itself.
+      - name: Install package (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install .
+
+      - name: Run all_tests (installed package)
+        if: runner.os == 'Linux'
+        run: python -m tini_test -v minimal -d all_tests 2>&1 | tee test-output.txt
+
+      # Other platforms: run straight from the source tree.
+      - name: Run all_tests (from source)
+        if: runner.os != 'Linux'
+        env:
+          PYTHONPATH: src
+        run: python -m tini_test -v minimal -d all_tests 2>&1 | tee test-output.txt
+
+      # tini_test exits 0 even when tests fail, so check the summary.
+      - name: Check results
+        run: |
+          python - <<'EOF'
+          import re, sys
+          out = open("test-output.txt", encoding="utf-8", errors="replace").read()
+          def count(label):
+              m = re.search(rf"\|\s*{label}\s*:\s*(\d+)", out)
+              if not m:
+                  sys.exit(f"Could not find '{label}' in tini_test output")
+              return int(m.group(1))
+          errors = count("Total errors")
+          load_failures = count("Test file load failures")
+          print(f"errors={errors} load_failures={load_failures}")
+          if errors or load_failures:
+              sys.exit(1)
+          EOF

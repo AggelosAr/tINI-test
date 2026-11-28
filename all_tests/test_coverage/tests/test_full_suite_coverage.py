@@ -61,7 +61,7 @@ def test_FullSuiteRunsInSubprocessWithCoverage() -> None:
                                stderr=subprocess.DEVNULL,
                                # stderr=subprocess.DEVNULL,
                                text=True)
-    stdout, _ = process.communicate(timeout=130)
+    stdout, _ = process.communicate(timeout=230)
     # print(stdout)
     
     summary = dict(re.findall(r'\|\s*([A-Za-z ]+?)\s*:\s*(\d+)', stdout))
@@ -84,7 +84,7 @@ def test_FullSuiteRunsInSubprocessWithCoverage() -> None:
 def test_server_manager():
     # TODO this test has a side of generating a .coverage file in the current dir
     # Also this test should run ONLY after the < all_tests/test_coverage/tests/test_full_suite_coverage.py >
-    # Since it yields  from _RECONCILATIONS. _RECONCILATIONS is not made to handle multiple concurrent tests.
+    # Since it yields from _RECONCILATIONS. _RECONCILATIONS is not made to handle multiple concurrent tests.
     import json
     import os
     import shlex
